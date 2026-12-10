@@ -1,6 +1,6 @@
 # Customize the FineOPS login page
 
-Use this guide to change the title, the picture, or both on the left side of the FineOPS sign-in form. Choose any label that helps people recognize the installation. You can apply the change to a single site.
+Use this guide to change the title, the picture, or both on the left side of the FineOPS sign-in form. To set the title, pass your own text to either script with `--text`. For example, `--text 'Analytics Portal'` displays **Analytics Portal** on the left panel of the sign-in form.
 
 ## Login page preview
 
@@ -9,6 +9,8 @@ Use this guide to change the title, the picture, or both on the left side of the
 | [![Default login page with a blue dashboard background and the O&M platform title](docs/images/login-before.png)](docs/images/login-before.png) | [![Customized login page with a teal electronics background and the title “FineOPS Test Environment”](docs/images/login-after.png)](docs/images/login-after.png) |
 
 This procedure covers Docker installations where Nginx serves FineOPS at `/ops` and the login page requests `/com/fr/web/resources/dist/login.min.css`. The image and configuration live in the FineOPS project on the host. The browser uses its current hostname and protocol, so the same configuration works over HTTP or HTTPS when both serve the same FineOPS routes.
+
+The example on the right uses `--text 'FineOPS Test Environment'`. Choose your own title when you run the command below.
 
 ## Apply both changes with the script
 
@@ -19,7 +21,7 @@ From the directory containing the script, supply the **running Nginx container n
 ```bash
 sudo bash brand-login.sh \
   --container 'your-fineops-nginx-container' \
-  --text 'Your site name' \
+  --text 'Analytics Portal' \
   --image '/path/to/login-background.jpg'
 ```
 
@@ -35,7 +37,7 @@ Keep the printed **Rule**, **Image**, and **Backup** paths for [rollback](#roll-
 | --- | --- |
 | Docker container used by the commands | Set `ctr` in step 1 to the running **Nginx** container name. |
 | FineOPS project directory | Step 1 reads the active host directory into `conf` from the container mount. A typical value is `/opt/FineOPS/fanruan_<project-id>/nginx/conf`. |
-| Visible login title | Edit the quoted value of `content:` in the `::after` rule in step 3. |
+| Visible login title | **Bash or Python:** enter your title after `--text`. **Manual setup:** edit the quoted `content:` value in the `::after` rule in step 3. |
 | Background picture | Put a JPEG at `$conf/branding/login-bg.jpg`. Replace that file whenever the artwork changes. |
 | Image crop and shading | In the `.dec-login-img-background` rule, `center / cover` controls the crop and `.22` in the gradient controls the dark overlay. |
 | Public hostname | Use the address people normally visit in `site` for verification. The branding configuration contains no hostname or IP address. |
