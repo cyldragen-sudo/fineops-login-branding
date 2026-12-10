@@ -2,6 +2,12 @@
 
 Use this guide to change the title, the picture, or both on the left side of the FineOPS sign-in form. Choose any label that helps people recognize the installation. You can apply the change to a single site.
 
+## Login page preview
+
+**Before customization**
+
+![Default FineOPS login page with a blue dashboard image and the O&M platform title](docs/images/login-before.png)
+
 This procedure covers Docker installations where Nginx serves FineOPS at `/ops` and the login page requests `/com/fr/web/resources/dist/login.min.css`. The image and configuration live in the FineOPS project on the host. The browser uses its current hostname and protocol, so the same configuration works over HTTP or HTTPS when both serve the same FineOPS routes.
 
 ## Where to make each change
