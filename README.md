@@ -12,14 +12,18 @@ This procedure covers Docker installations where Nginx serves FineOPS at `/ops` 
 
 ## Apply both changes with the script
 
-Download [brand-login.py](brand-login.py) or clone this repository. On the Linux Docker host, run the script with Python 3.6+ from the directory containing the file. Supply the **running Nginx container name**, **title**, and **path to an exported JPEG on the host**. You can list the container names with `docker ps --format '{{.Names}}'`.
+Download [brand-login.sh](brand-login.sh) and the JPEG to the Linux Docker host. The Bash script runs offline with the local Docker CLI, standard Linux shell utilities and `flock` (util-linux). It requires no Python, package downloads or Git checkout on the server.
+
+From the directory containing the script, supply the **running Nginx container name**, the **title**, and the **path to the JPEG on the host**. To find the container name, run `docker ps --format '{{.Names}}'`.
 
 ```bash
-sudo python3 brand-login.py \
+sudo bash brand-login.sh \
   --container 'your-fineops-nginx-container' \
   --text 'Your site name' \
   --image '/path/to/login-background.jpg'
 ```
+
+**Python alternative.** If the host already has Python 3.6+, download [brand-login.py](brand-login.py) and use `sudo python3 brand-login.py` with the same three arguments. Choose one script per update.
 
 The script discovers the active configuration mount, backs up the previous rule and picture, tests Nginx, and requests a reload. It can update an existing title and JPEG rule in the format shown below. Run the same command with new values to update the page again. Use a JPEG around **900 × 760 pixels** and keep the center clear for the title and icon.
 
@@ -184,4 +188,4 @@ If you granted traversal in the troubleshooting step and no later ACL changes ne
 
 ## Verification scope
 
-The login label and JPEG background were confirmed on a Docker-based FineOPS installation. The three configuration variants in this guide were also checked with Nginx 1.28.0 against a local test endpoint for the vendor stylesheet. The standalone script was exercised against a local Nginx 1.28.0 process with a simulated Docker CLI. Checks covered initial installation, title and JPEG updates, an existing branding rule, and restoration after a failed configuration test. The exact image route uses the Nginx [alias directive](https://nginx.org/en/docs/http/ngx_http_core_module.html#alias).
+The login label and JPEG background were confirmed on a Docker-based FineOPS installation. The three configuration variants in this guide were also checked with Nginx 1.28.0 against a local test endpoint for the vendor stylesheet. The standalone Bash and Python scripts were exercised against a local Nginx 1.28.0 process with a simulated Docker CLI. Checks covered initial installation, title and JPEG updates, an existing branding rule, and restoration after a failed configuration test. The exact image route uses the Nginx [alias directive](https://nginx.org/en/docs/http/ngx_http_core_module.html#alias).
